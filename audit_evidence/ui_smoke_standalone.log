@@ -1,0 +1,175 @@
+==============================================================================
+ARAKS UI SMOKE — non-visual. Layout/CSS/browser behaviour NOT verified.
+==============================================================================
+------------------------------------------------------------------------------
+RUN test_01_default_control_flow
+[SKIP] apptest_available :: streamlit.testing.v1.AppTest not importable: ModuleNotFoundError("No module named 'streamlit'")
+[PASS] 01a_no_uncontrolled_exception :: None
+[PASS] 01b_title_rendered :: ['ARAKS — Offline Manual Hedge & Recovery Calculator']
+[PASS] 01c_offline_banner :: banner missing
+[PASS] 01d_kernel_identity_shown :: Sealed CP20 dependency verified: 414,360 bytes · SHA-256 bdd7cfd9d828301cd9bf21a40524926e30d4a7760996ce902268e75501655476 Leverage changes INITIAL MARGIN only. It never multiplies the price PnL of a f
+[PASS] 01e_metrics_rendered :: metrics=25
+[PASS] 01f_classification_present :: action='ADD'
+[PASS] 01g_adapter_called_once :: [{'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}]
+[PASS] 01h_default_module_is_m2 :: [{'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}]
+------------------------------------------------------------------------------
+RUN test_02_all_seven_modules_route_to_real_adapter
+[PASS] 02_M2_no_crash :: None
+[PASS] 02_M2_adapter_invoked :: [{'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}]
+[PASS] 02_M2_module_matches :: {'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}
+[PASS] 02_M2_real_method :: {'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}
+[PASS] 02_M2_method_shown_in_ui :: ['solve_m2_oscillatory']
+[PASS] 02_FORWARD_no_crash :: None
+[PASS] 02_FORWARD_adapter_invoked :: [{'module': 'FORWARD', 'method': 'solve_forward', 'ok': True, 'feasible': False, 'status': 'LEVERAGE_OR_CAPITAL_LIMITED', 'error': None}]
+[PASS] 02_FORWARD_module_matches :: {'module': 'FORWARD', 'method': 'solve_forward', 'ok': True, 'feasible': False, 'status': 'LEVERAGE_OR_CAPITAL_LIMITED', 'error': None}
+[PASS] 02_FORWARD_real_method :: {'module': 'FORWARD', 'method': 'solve_forward', 'ok': True, 'feasible': False, 'status': 'LEVERAGE_OR_CAPITAL_LIMITED', 'error': None}
+[PASS] 02_FORWARD_method_shown_in_ui :: ['solve_forward']
+[PASS] 02_INVERSE_no_crash :: None
+[PASS] 02_INVERSE_adapter_invoked :: [{'module': 'INVERSE', 'method': 'solve_inverse_price', 'ok': True, 'feasible': True, 'status': 'UNIQUE_PHYSICAL_SOLUTION', 'error': None}]
+[PASS] 02_INVERSE_module_matches :: {'module': 'INVERSE', 'method': 'solve_inverse_price', 'ok': True, 'feasible': True, 'status': 'UNIQUE_PHYSICAL_SOLUTION', 'error': None}
+[PASS] 02_INVERSE_real_method :: {'module': 'INVERSE', 'method': 'solve_inverse_price', 'ok': True, 'feasible': True, 'status': 'UNIQUE_PHYSICAL_SOLUTION', 'error': None}
+[PASS] 02_INVERSE_method_shown_in_ui :: ['solve_inverse_price']
+[PASS] 02_M1_no_crash :: None
+[PASS] 02_M1_adapter_invoked :: [{'module': 'M1', 'method': 'solve_m1_cascade', 'ok': True, 'feasible': False, 'status': 'INFEASIBLE_CASCADE_OR_LMAX_BREACH', 'error': None}]
+[PASS] 02_M1_module_matches :: {'module': 'M1', 'method': 'solve_m1_cascade', 'ok': True, 'feasible': False, 'status': 'INFEASIBLE_CASCADE_OR_LMAX_BREACH', 'error': None}
+[PASS] 02_M1_real_method :: {'module': 'M1', 'method': 'solve_m1_cascade', 'ok': True, 'feasible': False, 'status': 'INFEASIBLE_CASCADE_OR_LMAX_BREACH', 'error': None}
+[PASS] 02_M1_method_shown_in_ui :: ['solve_m1_cascade']
+[PASS] 02_C1_no_crash :: None
+[PASS] 02_C1_adapter_invoked :: [{'module': 'C1', 'method': 'solve_repaired_concession_cascade', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_ACCRETIVE_CASCADE', 'error': None}]
+[PASS] 02_C1_module_matches :: {'module': 'C1', 'method': 'solve_repaired_concession_cascade', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_ACCRETIVE_CASCADE', 'error': None}
+[PASS] 02_C1_real_method :: {'module': 'C1', 'method': 'solve_repaired_concession_cascade', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_ACCRETIVE_CASCADE', 'error': None}
+[PASS] 02_C1_method_shown_in_ui :: ['solve_repaired_concession_cascade']
+[PASS] 02_C2_no_crash :: None
+[PASS] 02_C2_adapter_invoked :: [{'module': 'C2', 'method': 'solve_repaired_inverse_scale_in', 'ok': True, 'feasible': False, 'status': 'SOLVENCY_SLACK_VIOLATION', 'error': None}]
+[PASS] 02_C2_module_matches :: {'module': 'C2', 'method': 'solve_repaired_inverse_scale_in', 'ok': True, 'feasible': False, 'status': 'SOLVENCY_SLACK_VIOLATION', 'error': None}
+[PASS] 02_C2_real_method :: {'module': 'C2', 'method': 'solve_repaired_inverse_scale_in', 'ok': True, 'feasible': False, 'status': 'SOLVENCY_SLACK_VIOLATION', 'error': None}
+[PASS] 02_C2_method_shown_in_ui :: ['solve_repaired_inverse_scale_in']
+[PASS] 02_C3_no_crash :: None
+[PASS] 02_C3_adapter_invoked :: [{'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}]
+[PASS] 02_C3_module_matches :: {'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}
+[PASS] 02_C3_real_method :: {'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}
+[PASS] 02_C3_method_shown_in_ui :: ['estimate_repaired_cycles_to_recovery']
+[PASS] 02_all_seven_distinct_methods :: {'M2': {'module': 'M2', 'method': 'solve_m2_oscillatory', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'error': None}, 'FORWARD': {'module': 'FORWARD', 'method': 'solve_forward', 'ok': True, 'feasible': False, 'status': 'LEVERAGE_OR_CAPITAL_LIMITED', 'error': None}, 'INVERSE': {'module': 'INVERSE', 'method': 'solve_inverse_price', 'ok': True, 'feasible': True, 'status': 'UNIQUE_PHYSICAL_SOLUTION', 'error': None}, 'M1': {'module': 'M1', 'method': 'solve_m1_cascade', 'ok': True, 'feasible': False, 'status': 'INFEASIBLE_CASCADE_OR_LMAX_BREACH', 'error': None}, 'C1': {'module': 'C1', 'method': 'solve_repaired_concession_cascade', 'ok': True, 'feasible': True, 'status': 'EXECUTABLE_ACCRETIVE_CASCADE', 'error': None}, 'C2': {'module': 'C2', 'method': 'solve_repaired_inverse_scale_in', 'ok': True, 'feasible': False, 'status': 'SOLVENCY_SLACK_VIOLATION', 'error': None}, 'C3': {'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}}
+[PASS] 02_c3_feasible_is_missing_not_false :: {'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}
+------------------------------------------------------------------------------
+RUN test_03_invalid_inputs_fail_safely
+[PASS] 03_P0_zero_no_uncontrolled_exception :: None
+[PASS] 03_P0_zero_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_P0_zero_abstains :: action='ABSTAIN'
+[PASS] 03_P0_zero_no_green_feasible_metric :: []
+[PASS] 03_P0_nan_no_uncontrolled_exception :: None
+[PASS] 03_P0_nan_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_P0_nan_abstains :: action='ABSTAIN'
+[PASS] 03_P0_nan_no_green_feasible_metric :: []
+[PASS] 03_P0_inf_no_uncontrolled_exception :: None
+[PASS] 03_P0_inf_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_P0_inf_abstains :: action='ABSTAIN'
+[PASS] 03_P0_inf_no_green_feasible_metric :: []
+[PASS] 03_q_L_negative_no_uncontrolled_exception :: None
+[PASS] 03_q_L_negative_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_q_L_negative_abstains :: action='ABSTAIN'
+[PASS] 03_q_L_negative_no_green_feasible_metric :: []
+[PASS] 03_ell_L_zero_no_uncontrolled_exception :: None
+[PASS] 03_ell_L_zero_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_ell_L_zero_abstains :: action='ABSTAIN'
+[PASS] 03_ell_L_zero_no_green_feasible_metric :: []
+[PASS] 03_delta_q_zero_no_uncontrolled_exception :: None
+[PASS] 03_delta_q_zero_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_delta_q_zero_abstains :: action='ABSTAIN'
+[PASS] 03_delta_q_zero_no_green_feasible_metric :: []
+[PASS] 03_q_min_negative_no_uncontrolled_exception :: None
+[PASS] 03_q_min_negative_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_q_min_negative_abstains :: action='ABSTAIN'
+[PASS] 03_q_min_negative_no_green_feasible_metric :: []
+[PASS] 03_dD0_exceeds_C_ext_no_uncontrolled_exception :: None
+[PASS] 03_dD0_exceeds_C_ext_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_dD0_exceeds_C_ext_abstains :: action='ABSTAIN'
+[PASS] 03_dD0_exceeds_C_ext_no_green_feasible_metric :: []
+[PASS] 03_T_k_nan_no_uncontrolled_exception :: None
+[PASS] 03_T_k_nan_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_T_k_nan_abstains :: action='ABSTAIN'
+[PASS] 03_T_k_nan_no_green_feasible_metric :: []
+[PASS] 03_P1_negative_no_uncontrolled_exception :: None
+[PASS] 03_P1_negative_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_P1_negative_abstains :: action='ABSTAIN'
+[PASS] 03_P1_negative_no_green_feasible_metric :: []
+[PASS] 03_instrument_blank_no_uncontrolled_exception :: None
+[PASS] 03_instrument_blank_rejection_visible :: no INPUT REJECTED block and no st.error
+[PASS] 03_instrument_blank_abstains :: action='ABSTAIN'
+[PASS] 03_instrument_blank_no_green_feasible_metric :: []
+------------------------------------------------------------------------------
+RUN test_04_known_defect_malformed_tier_text
+[PASS] 04_D_UI_01_malformed_tier_text :: previously-known defect no longer reproduces: app.py parses tier rows outside the ValidationError handler; crash=None
+------------------------------------------------------------------------------
+RUN test_05_known_defect_malformed_schedule_text
+[PASS] 05_D_UI_02_malformed_schedule_text :: previously-known defect no longer reproduces: app.py parses schedule rows outside the ValidationError handler; crash=None
+------------------------------------------------------------------------------
+RUN test_06_mandatory_warnings_visible_when_feasible_true
+[PASS] 06a_no_crash :: None
+[PASS] 06b_all_mandatory_codes_visible :: missing=[]
+[PASS] 06c_no_forecast_disclaimer :: disclaimer absent
+[PASS] 06d_no_guarantee_disclaimer :: guarantee disclaimer absent
+------------------------------------------------------------------------------
+RUN test_07_isolated_real_path_probe
+[PASS] 07a_2000_no_crash :: None
+[PASS] 07b_2000_isolated_flag_visible :: flag absent
+[PASS] 07c_2000_abstains :: action='ABSTAIN' reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07a_5000_no_crash :: None
+[PASS] 07b_5000_isolated_flag_visible :: flag absent
+[PASS] 07c_5000_abstains :: action='ABSTAIN' reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07a_5000_no_crash :: None
+[PASS] 07b_5000_isolated_flag_visible :: flag absent
+[PASS] 07c_5000_abstains :: action='ABSTAIN' reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07a_10000_no_crash :: None
+[PASS] 07b_10000_isolated_flag_visible :: flag absent
+[PASS] 07c_10000_abstains :: action='ABSTAIN' reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07d_real_isolated_feasible_override :: feasible=True at {'E_base': 2000.0, 'C_iso_L': 500.0, 'C_iso_S': 500.0} but ABSTAIN reason does not cite ISOLATED: 'feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+------------------------------------------------------------------------------
+RUN test_07e_isolated_override_contract_synthetic
+[PASS] 07e_synthetic_isolated_abstains :: SYNTHETIC: action='ABSTAIN' reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07e_synthetic_reason_cites_isolated :: SYNTHETIC: reason='feasible=True (status=EXECUTABLE_AND_PATH_SAFE) but ISOLATED_PATH_NOT_CERTIFIED: per-leg collateral path is uncertified, so path-capital advice abstains.'
+[PASS] 07e_synthetic_scope_flag :: ['DEPOSIT_IS_NOT_PROFIT', 'FULL_PATH_CAPITAL_NOT_CERTIFIED', 'ISOLATED_PATH_NOT_CERTIFIED', 'NO_PRICE_FORECAST', 'PARTIAL_SCOPE_SINGLE_SYMBOL', 'STAGE1_SCOPED_DEPOSIT', 'THEORETICAL_SIMULATION']
+[PASS] 07e_differential_cross_not_abstain :: SYNTHETIC CONTROL: CROSS gave 'ADD'; override is not load-bearing
+[PASS] 07e_differential_actions_differ :: SYNTHETIC CONTROL: iso='ABSTAIN' cross='ADD'
+------------------------------------------------------------------------------
+RUN test_08_export_import_cannot_reuse_tampered_feasible
+[PASS] 08a_clean_run_no_crash :: None
+[PASS] 08b_download_offered :: no download_button rendered
+[PASS] 08c_report_has_scenario :: no scenario block
+[PASS] 08d_report_kernel_digest :: {'bytes': 414360, 'filename': 'CP20_M2_POST_REENTRY_CANDIDATE.py', 'sha256': 'bdd7cfd9d828301cd9bf21a40524926e30d4a7760996ce902268e75501655476'}
+[PASS] 08e_report_no_secret_keys :: secret-like key present
+[PASS] 08f_import_run_no_crash :: None
+[PASS] 08g_import_success_message :: ['Imported, validated and RE-RUN against the sealed kernel.']
+[PASS] 08h_import_summary_rendered :: [{'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE', 'H': 50.05, 'dP_tilde_01': -10.0, 'dP_tilde_12': 10.0, 'g_hedge_01': 9.905, 'g_core_12': 9.905, 'q_unit': 2.5265017667844525, 'q_hedge_unconst
+[PASS] 08i_tampered_feasible_discarded :: stored=False re-ran=True expected=True
+[PASS] 08j_tampered_status_discarded :: {'module': 'M2', 'feasible': True, 'status': 'EXECUTABLE_AND_PATH_SAFE'}
+[PASS] 08k_tampered_quantity_not_displayed :: []
+------------------------------------------------------------------------------
+RUN test_09_import_rejects_bad_schema_and_secrets
+[PASS] 09_bad_schema_no_uncontrolled_exception :: None
+[PASS] 09_bad_schema_rejection_visible :: ["Import rejected — schema_version: unsupported scenario schema 'bogus/9'; expected araks.offline.scenario/1"]
+[PASS] 09_bad_schema_no_success_message :: []
+[PASS] 09_secret_key_no_uncontrolled_exception :: None
+[PASS] 09_secret_key_rejection_visible :: ["Import rejected — root.scenario: refusing to export/import secret-like key 'api_key'"]
+[PASS] 09_secret_key_no_success_message :: []
+[PASS] 09_not_json_no_uncontrolled_exception :: None
+[PASS] 09_not_json_rejection_visible :: ['Import rejected — json: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)']
+[PASS] 09_not_json_no_success_message :: []
+------------------------------------------------------------------------------
+RUN test_10_module_switch_does_not_fabricate_feasible
+[PASS] 10a_no_crash :: None
+[PASS] 10b_c3_abstains :: action='ABSTAIN'
+[PASS] 10c_estimate_only_flag :: estimate-only scope flag absent
+[PASS] 10d_missing_feasible_not_coerced :: [{'module': 'C3', 'method': 'estimate_repaired_cycles_to_recovery', 'ok': True, 'feasible': None, 'status': None, 'error': None}]
+------------------------------------------------------------------------------
+RUN test_11_sealed_kernel_unchanged_after_all_runs
+[PASS] 11_kernel_byte_identical :: ok
+------------------------------------------------------------------------------
+RUN test_12_no_recorded_failures
+==============================================================================
+BACKENDS: ['stub']
+CHECK TALLY: {'SKIP': 1, 'PASS': 138}
+TEST FUNCTIONS FAILED: 0 of 13
+RECORDED FAIL CHECKS: 0
+VISUAL UI VERIFIED: False
+==============================================================================

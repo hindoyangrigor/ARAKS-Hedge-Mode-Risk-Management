@@ -1,0 +1,4 @@
+PASS M2 anchor side=+1, hedge=2.341, added_core=2.713, H_P1=16.35702
+PASS M2 anchor side=-1, hedge=2.698, added_core=2.362, H_P1=18.07580
+PASS CROSS: wallet=1000, combined uPnL=-50, equity=950, IM@mark50=19/16, IM@100=38/32, deposit-neutral profit
+PASS sealed CP20 UI smoke; not a venue/production safety certification

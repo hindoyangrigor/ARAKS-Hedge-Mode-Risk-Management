@@ -1,0 +1,3 @@
+# Runtime UI dependency. Native Streamlit was NOT installed or tested in the audit environment.
+# Use an available 1.x release; an exact Windows/browser version is not certified.
+streamlit>=1.40,<2.0

@@ -1,0 +1,22 @@
+PASS: original M2 feasible and real engine returned
+PASS: report has exact sealed CP20 digest and bytes
+PASS: report explicitly says NOT_CERTIFIED
+PASS: report has all 51 raw keys
+PASS: json object parses
+PASS: report full import same scenario
+PASS: import rerun actual engine verbatim
+PASS: tampered verdict ignored and recomputed
+PASS: bare-scenario JSON can be imported
+PASS: invalid JSON -> ValidationError
+PASS: schema mismatch fails closed
+PASS: secret-like key rejected
+PASS: secret-like key rejected on export
+PASS: WALLET mode derives E_base, never trusts stale E_base
+PASS: isolated path expressly not certified
+PASS: R-03a repaired: top-level JSON list raises field-specific ValidationError
+PASS: R-03b repaired: unknown nested account key raises field-specific ValidationError
+PASS: R-03c repaired: export is strict JSON (no bare Infinity/NaN) with reversible sentinel
+PASS: R-03d repaired: secret-shaped VALUE rejected with field path and no echo
+SUMMARY 19 / 19
+KNOWN_LIMITATIONS []
+REPAIRED [('top-level JSON list', 'ValidationError', 'root'), ('unexpected nested account key', 'ValidationError', 'account.bogus_unknown_input'), ('JSON nonfinite serialization token', 'reserved sentinel', 'bare=[]'), ('secret-like VALUES not scanned', 'ValidationError', 'root.instrument')]
