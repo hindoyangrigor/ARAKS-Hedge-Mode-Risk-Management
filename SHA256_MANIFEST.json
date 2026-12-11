@@ -1,5 +1,9 @@
 {
   "files": {
+    ".github/README.md": {
+      "bytes": 1382,
+      "sha256": "bd56b2e067a8746cbf8f9db923acd58e6ae6435000ad4cd1796d7627c4c7b6ef"
+    },
     "00_START_HERE_HY.md": {
       "bytes": 4200,
       "sha256": "c5e01c1b25d30a20466ea81d6189a4dc074b445b4ff067a6bbf06e0b1e37f692"
@@ -7,6 +11,10 @@
     "CURRENT_RELEASE_README_EN.md": {
       "bytes": 1927,
       "sha256": "de36bc9bec7b38e5909d5199b076d05fb7b35a964579d00e40fd5a2dff51186a"
+    },
+    "LICENSE": {
+      "bytes": 1072,
+      "sha256": "68a34c36e76776b5836f84a9702340428595995d93f949772d366b06709d99e4"
     },
     "README.md": {
       "bytes": 609,
